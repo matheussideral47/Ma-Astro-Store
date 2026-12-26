@@ -250,16 +250,30 @@
     .card-img-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #0B1220;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card-img-wrap.is-cover {
+      background: #0B1220;
+      padding: 0;
     }
 
     .card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+    }
+
+    .card-img-wrap.is-cover img {
+      object-fit: cover;
+      object-position: center 22%;
     }
 
     .badge {
@@ -275,6 +289,7 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
+      z-index: 2;
     }
 
     .card-body {
@@ -499,7 +514,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="searchInput" type="search" placeholder="Buscar telescópio, ocular, filtro..." autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="Buscar telescópio, ocular, tripé, filtro..." autocomplete="off" />
       </div>
     </div>
   </header>
@@ -509,7 +524,7 @@
     <section class="hero">
       <span class="hero-tag">Curadoria Real • Jundiaí-SP</span>
       <h1>Comece na Astronomia de Quintal sem Jogar Dinheiro Fora</h1>
-      <p>Equipamentos testados na realidade nua e crua do céu urbano, sem promessa falsa de foto da NASA. Escolha o item certo e vá direto para a loja oficial.</p>
+      <p>Equipamentos testados na realidade nua e crua do céu urbano, sem promessa falsa de foto da NASA. Escolha o item certo e vá direto para a loja.</p>
       <a href="#catalogo" class="btn-primary">Ver Equipamentos Recomendados ↓</a>
     </section>
 
@@ -519,7 +534,7 @@
         <button class="filter-btn active" data-category="Todos" type="button">Todos</button>
         <button class="filter-btn" data-category="Telescópios" type="button">Telescópios</button>
         <button class="filter-btn" data-category="Oculares" type="button">Oculares</button>
-        <button class="filter-btn" data-category="Adaptadores" type="button">Adaptadores</button>
+        <button class="filter-btn" data-category="Tripés" type="button">Tripés</button>
         <button class="filter-btn" data-category="Filtros" type="button">Filtros</button>
       </div>
     </section>
@@ -534,17 +549,17 @@
         <article class="guide-step">
           <span class="step-num">1</span>
           <h3>Telescópio primeiro</h3>
-          <p>Priorize abertura (mm) e estabilidade do tripé antes de "ampliação gigante". Um 60mm ou 80mm bom já entrega Lua nítida, Júpiter e Saturno.</p>
+          <p>Priorize abertura (mm) e estabilidade do tripé antes de "ampliação gigante". Um 80mm ou 114mm já entrega Lua nítida, Júpiter e Saturno.</p>
         </article>
         <article class="guide-step">
           <span class="step-num">2</span>
           <h3>Ocular melhora a visão</h3>
-          <p>Telescópio bom com ocular ruim perde definição. Trocar para uma Plössl 15mm ou 6mm dá mais contraste e conforto do que comprar um tubo caro.</p>
+          <p>Telescópio bom com ocular básica perde definição. Trocar para oculares melhores (6mm a 20mm) dá mais contraste e conforto do que comprar um tubo caro.</p>
         </article>
         <article class="guide-step">
           <span class="step-num">3</span>
-          <h3>Adaptador para registrar</h3>
-          <p>Segurar o celular na mão borra tudo. Um suporte em metal trava o foco na ocular para fotos e vídeos reais de Lua e planetas com seu smartphone.</p>
+          <h3>Tripé e filtro fecham o kit</h3>
+          <p>Um tripé firme evita fotos borradas com celular ou câmera, e o filtro UHC ajuda a segurar a poluição luminosa da cidade.</p>
         </article>
       </div>
     </section>
@@ -553,7 +568,7 @@
   <!-- 6. Rodapé -->
   <footer>
     <div class="container">
-      <p><strong>Transparência:</strong> Os links desta vitrine são de afiliado Shopee/Collshp. Comprando por aqui, você não paga nada a mais e ajuda a manter os testes e vídeos do canal Ma Astro.</p>
+      <p><strong>Transparência:</strong> Os links desta vitrine são de afiliado (Mercado Livre e Shopee/Collshp). Comprando por aqui, você não paga nada a mais e ajuda a manter os testes e vídeos do canal Ma Astro.</p>
       <div class="footer-links">
         <a href="https://collshp.com/maastro47?view=storefront" target="_blank" rel="noopener noreferrer">Collshp / Shopee ↗</a>
         <a href="https://www.youtube.com/@maastro47" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
@@ -571,72 +586,64 @@
 
     const placeholderImg = (titulo) =>
       `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
-          <rect width="640" height="400" fill="#0B1220"/>
+        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+          <rect width="640" height="480" fill="#0B1220"/>
           <circle cx="520" cy="80" r="2" fill="#FACC15" opacity="0.8"/>
           <circle cx="110" cy="95" r="1.8" fill="#00AAFF" opacity="0.7"/>
-          <circle cx="430" cy="310" r="1.5" fill="#F3F4F6" opacity="0.5"/>
-          <circle cx="180" cy="290" r="2.2" fill="#F3F4F6" opacity="0.4"/>
-          <rect x="24" y="24" width="592" height="352" rx="14" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="8 8"/>
-          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#00AAFF" font-family="sans-serif" font-size="22" font-weight="700">${titulo}</text>
-          <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="14">Troque pela foto real no const produtos</text>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#00AAFF" font-family="sans-serif" font-size="22" font-weight="700">${titulo}</text>
         </svg>`
       )}`;
 
     const produtos = [
       {
-        nome: "Refrator 60060 (60mm / 600mm)",
-        categoria: "Telescópios",
-        selo: "Uso no Canal",
-        nota: "Ótimo para crateras lunares e luas de Júpiter; exige paciência no tripé em ventos.",
-        preco: "R$ 350 – R$ 550",
-        imagem: placeholderImg("Refrator 60060"),
-        link: STOREFRONT_URL
-      },
-      {
-        nome: "Refrator 80/900 (80mm / 900mm)",
-        categoria: "Telescópios",
-        selo: "Custo-Benefício",
-        nota: "Mais luz e contraste que o 60mm; separa melhor os anéis de Saturno sem exigir colimação.",
-        preco: "R$ 950 – R$ 1.450",
-        imagem: placeholderImg("Refrator 80/900"),
-        link: STOREFRONT_URL
-      },
-      {
-        nome: "Refletor Newtoniano 114mm",
+        nome: "Telescópio Refletor Nagano 114x1000",
         categoria: "Telescópios",
         selo: "Upgrade",
-        nota: "Entrega mais abertura por real para nebulosas brilhantes; pede colimação simples de vez em quando.",
-        preco: "R$ 1.100 – R$ 1.800",
-        imagem: placeholderImg("Refletor 114mm"),
-        link: STOREFRONT_URL
+        nota: "Abertura de 114mm (f/8,78) para Lua, planetas e aglomerados brilhantes; vem com oculares K25/K10, Barlow 3x e mira ponto vermelho.",
+        preco: "R$ 1.164,99",
+        imagem: "imagens/nagano-114.jpg",
+        ajusteImagem: "cover",
+        link: "https://meli.la/2G8JjVE"
       },
       {
-        nome: "Ocular Plössl 15mm / 6mm Svbony",
+        nome: "Telescópio Refrator Uranum Leo 80x500",
+        categoria: "Telescópios",
+        selo: "Custo-Benefício",
+        nota: "Refrator de 80mm portátil e sem necessidade de colimação: prático para Lua, Júpiter, Saturno e aglomerados em céus escuros.",
+        preco: "R$ 1.068,00",
+        imagem: "imagens/uranum-leo-80.jpg",
+        ajusteImagem: "contain",
+        link: "https://meli.la/1G7eTFi"
+      },
+      {
+        nome: "Oculares Svbony 6mm, 9mm, 15mm e 20mm",
         categoria: "Oculares",
         selo: "Uso no Canal",
-        nota: "A 15mm dá conforto para achar e curtir a Lua; a 6mm puxa detalhe planetário real em noites calmas.",
-        preco: "R$ 110 – R$ 220",
-        imagem: placeholderImg("Plössl 15mm / 6mm"),
-        link: STOREFRONT_URL
+        nota: "Próximo passo que eu recomendo após comprar um telescópio — melhora bastante nitidez, campo de visão e conforto ocular.",
+        preco: "R$ 184,30 – R$ 192,85",
+        imagem: "imagens/oculares-svbony.jpg",
+        ajusteImagem: "contain",
+        link: "https://s.shopee.com.br/8KsACDP6bu"
       },
       {
-        nome: "Adaptador de Celular em Metal",
-        categoria: "Adaptadores",
+        nome: "Tripé Sensyne 64\"",
+        categoria: "Tripés",
         selo: "Custo-Benefício",
-        nota: "Esqueça suporte plástico que entorta: metal segura o alinhamento óptico e evita foto borrada.",
-        preco: "R$ 80 – R$ 160",
-        imagem: placeholderImg("Adaptador Metal"),
-        link: STOREFRONT_URL
+        nota: "Tripé bom e versátil para câmera e celulares — ajuda a estabilizar fotos e vídeos noturnos sem tremer.",
+        preco: "R$ 115,90",
+        imagem: "imagens/tripe-sensyne-64.jpg",
+        ajusteImagem: "contain",
+        link: "https://s.shopee.com.br/4LM1RHH72L"
       },
       {
-        nome: "Filtro Lunar / Polarizador Variável",
+        nome: "Filtro UHC",
         categoria: "Filtros",
         selo: "Upgrade",
-        nota: "Corta o brilho forte da Lua cheia sem matar nitidez e salva o conforto ocular em observações longas.",
-        preco: "R$ 55 – R$ 150",
-        imagem: placeholderImg("Filtro Lunar"),
-        link: STOREFRONT_URL
+        nota: "Melhora o contraste e reduz o efeito da poluição luminosa em observações urbanas.",
+        preco: "R$ 167,20",
+        imagem: "imagens/filtro-uhc.jpg",
+        ajusteImagem: "contain",
+        link: "https://s.shopee.com.br/1gLGGnlUUk"
       }
     ];
     // =========================================================================
@@ -670,11 +677,13 @@
       }
 
       grid.innerHTML = filtrados
-        .map(
-          (p) => `
+        .map((p) => {
+          const isCover = p.ajusteImagem === "cover";
+          const fallback = placeholderImg(p.nome).replace(/'/g, "%27");
+          return `
           <article class="card">
-            <div class="card-img-wrap">
-              <img src="${p.imagem}" alt="${p.nome}" loading="lazy" />
+            <div class="card-img-wrap ${isCover ? "is-cover" : ""}">
+              <img src="${p.imagem}" alt="${p.nome}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';this.parentElement.classList.add('is-cover');" />
               <span class="badge">${p.selo}</span>
             </div>
             <div class="card-body">
@@ -687,8 +696,8 @@
               </div>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
