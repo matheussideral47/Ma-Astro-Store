@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Astro Store — Curadoria de Astronomia de Quintal</title>
+  <meta name="description" content="Equipamentos de astronomia amadora testados na vida real. Sem fotos irreais da NASA, sem jogar dinheiro fora." />
+  <meta name="theme-color" content="#070B14" />
+  <style>
+    :root {
+      --bg: #070B14;
+      --card: #111827;
+      --card-border: #1F2937;
+      --accent: #00AAFF;
+      --accent-hover: #008FD6;
+      --badge: #FACC15;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header fixo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 40px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      stroke: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--badge);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 5.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 720px;
+      margin: 0 auto 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #04101B;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 14px 26px;
+      min-height: 50px;
+      border-radius: 12px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Filtros */
+    .filters-section {
+      padding: 10px 0 18px;
+      scroll-margin-top: 112px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #04101B;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Grid de Produtos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-bottom: 44px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 170, 255, 0.5);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0B1220;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 11, 20, 0.88);
+      color: var(--badge);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-category {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-note {
+      font-size: 0.9rem;
+      color: #D1D5DB;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .card-note strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .btn-buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #04101B;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-buy:active {
+      transform: scale(0.98);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border: 1px dashed var(--card-border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Guia Rápido */
+    .guide {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .guide h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .guide-step {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(0, 170, 255, 0.14);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .guide-step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .guide-step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+
+    .footer-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Desktop / Tablet */
+    @media (min-width: 640px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 340px;
+      }
+
+      .filters-section {
+        scroll-margin-top: 84px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .guide-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header Fixo -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Ma Astro Store">
+        <span class="logo-dot"></span>
+        MA ASTRO
+      </a>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Buscar telescópio, ocular, filtro..." autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 2. Hero -->
+    <section class="hero">
+      <span class="hero-tag">Curadoria Real • Jundiaí-SP</span>
+      <h1>Comece na Astronomia de Quintal sem Jogar Dinheiro Fora</h1>
+      <p>Equipamentos testados na realidade nua e crua do céu urbano, sem promessa falsa de foto da NASA. Escolha o item certo e vá direto para a loja oficial.</p>
+      <a href="#catalogo" class="btn-primary">Ver Equipamentos Recomendados ↓</a>
+    </section>
+
+    <!-- 3. Filtros Clicáveis -->
+    <section id="catalogo" class="filters-section">
+      <div class="filters" role="tablist" aria-label="Filtrar por categoria">
+        <button class="filter-btn active" data-category="Todos" type="button">Todos</button>
+        <button class="filter-btn" data-category="Telescópios" type="button">Telescópios</button>
+        <button class="filter-btn" data-category="Oculares" type="button">Oculares</button>
+        <button class="filter-btn" data-category="Adaptadores" type="button">Adaptadores</button>
+        <button class="filter-btn" data-category="Filtros" type="button">Filtros</button>
+      </div>
+    </section>
+
+    <!-- 4. Grid de Produtos -->
+    <section id="productsGrid" class="products-grid" aria-live="polite"></section>
+
+    <!-- 5. Guia Rápido (3 passos) -->
+    <section class="guide">
+      <h2>Guia Rápido: Por Onde Começar?</h2>
+      <div class="guide-grid">
+        <article class="guide-step">
+          <span class="step-num">1</span>
+          <h3>Telescópio primeiro</h3>
+          <p>Priorize abertura (mm) e estabilidade do tripé antes de "ampliação gigante". Um 60mm ou 80mm bom já entrega Lua nítida, Júpiter e Saturno.</p>
+        </article>
+        <article class="guide-step">
+          <span class="step-num">2</span>
+          <h3>Ocular melhora a visão</h3>
+          <p>Telescópio bom com ocular ruim perde definição. Trocar para uma Plössl 15mm ou 6mm dá mais contraste e conforto do que comprar um tubo caro.</p>
+        </article>
+        <article class="guide-step">
+          <span class="step-num">3</span>
+          <h3>Adaptador para registrar</h3>
+          <p>Segurar o celular na mão borra tudo. Um suporte em metal trava o foco na ocular para fotos e vídeos reais de Lua e planetas com seu smartphone.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Rodapé -->
+  <footer>
+    <div class="container">
+      <p><strong>Transparência:</strong> Os links desta vitrine são de afiliado Shopee/Collshp. Comprando por aqui, você não paga nada a mais e ajuda a manter os testes e vídeos do canal Ma Astro.</p>
+      <div class="footer-links">
+        <a href="https://collshp.com/maastro47?view=storefront" target="_blank" rel="noopener noreferrer">Collshp / Shopee ↗</a>
+        <a href="https://www.youtube.com/@maastro47" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://www.tiktok.com/@maastro47" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      </div>
+      <p>© <span id="year"></span> Ma Astro Store • Astronomia de Quintal Realista</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EDITE APENAS ESTA LISTA PARA ATUALIZAR PRODUTOS, IMAGENS, PREÇOS E LINKS
+    // =========================================================================
+    const STOREFRONT_URL = "https://collshp.com/maastro47?view=storefront";
+
+    const placeholderImg = (titulo) =>
+      `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+          <rect width="640" height="400" fill="#0B1220"/>
+          <circle cx="520" cy="80" r="2" fill="#FACC15" opacity="0.8"/>
+          <circle cx="110" cy="95" r="1.8" fill="#00AAFF" opacity="0.7"/>
+          <circle cx="430" cy="310" r="1.5" fill="#F3F4F6" opacity="0.5"/>
+          <circle cx="180" cy="290" r="2.2" fill="#F3F4F6" opacity="0.4"/>
+          <rect x="24" y="24" width="592" height="352" rx="14" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="8 8"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#00AAFF" font-family="sans-serif" font-size="22" font-weight="700">${titulo}</text>
+          <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="14">Troque pela foto real no const produtos</text>
+        </svg>`
+      )}`;
+
+    const produtos = [
+      {
+        nome: "Refrator 60060 (60mm / 600mm)",
+        categoria: "Telescópios",
+        selo: "Uso no Canal",
+        nota: "Ótimo para crateras lunares e luas de Júpiter; exige paciência no tripé em ventos.",
+        preco: "R$ 350 – R$ 550",
+        imagem: placeholderImg("Refrator 60060"),
+        link: STOREFRONT_URL
+      },
+      {
+        nome: "Refrator 80/900 (80mm / 900mm)",
+        categoria: "Telescópios",
+        selo: "Custo-Benefício",
+        nota: "Mais luz e contraste que o 60mm; separa melhor os anéis de Saturno sem exigir colimação.",
+        preco: "R$ 950 – R$ 1.450",
+        imagem: placeholderImg("Refrator 80/900"),
+        link: STOREFRONT_URL
+      },
+      {
+        nome: "Refletor Newtoniano 114mm",
+        categoria: "Telescópios",
+        selo: "Upgrade",
+        nota: "Entrega mais abertura por real para nebulosas brilhantes; pede colimação simples de vez em quando.",
+        preco: "R$ 1.100 – R$ 1.800",
+        imagem: placeholderImg("Refletor 114mm"),
+        link: STOREFRONT_URL
+      },
+      {
+        nome: "Ocular Plössl 15mm / 6mm Svbony",
+        categoria: "Oculares",
+        selo: "Uso no Canal",
+        nota: "A 15mm dá conforto para achar e curtir a Lua; a 6mm puxa detalhe planetário real em noites calmas.",
+        preco: "R$ 110 – R$ 220",
+        imagem: placeholderImg("Plössl 15mm / 6mm"),
+        link: STOREFRONT_URL
+      },
+      {
+        nome: "Adaptador de Celular em Metal",
+        categoria: "Adaptadores",
+        selo: "Custo-Benefício",
+        nota: "Esqueça suporte plástico que entorta: metal segura o alinhamento óptico e evita foto borrada.",
+        preco: "R$ 80 – R$ 160",
+        imagem: placeholderImg("Adaptador Metal"),
+        link: STOREFRONT_URL
+      },
+      {
+        nome: "Filtro Lunar / Polarizador Variável",
+        categoria: "Filtros",
+        selo: "Upgrade",
+        nota: "Corta o brilho forte da Lua cheia sem matar nitidez e salva o conforto ocular em observações longas.",
+        preco: "R$ 55 – R$ 150",
+        imagem: placeholderImg("Filtro Lunar"),
+        link: STOREFRONT_URL
+      }
+    ];
+    // =========================================================================
+
+    const grid = document.getElementById("productsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    let categoriaAtiva = "Todos";
+
+    function normalizar(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderProdutos() {
+      const termo = normalizar(searchInput.value.trim());
+
+      const filtrados = produtos.filter((p) => {
+        const matchCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+        const matchBusca =
+          !termo ||
+          normalizar(p.nome).includes(termo) ||
+          normalizar(p.nota).includes(termo) ||
+          normalizar(p.categoria).includes(termo) ||
+          normalizar(p.selo).includes(termo);
+        return matchCategoria && matchBusca;
+      });
+
+      if (!filtrados.length) {
+        grid.innerHTML = `<div class="empty-state">Nenhum equipamento encontrado para "<strong>${searchInput.value.replace(/</g, "&lt;")}</strong>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${p.imagem}" alt="${p.nome}" loading="lazy" />
+              <span class="badge">${p.selo}</span>
+            </div>
+            <div class="card-body">
+              <span class="card-category">${p.categoria}</span>
+              <h3 class="card-title">${p.nome}</h3>
+              <p class="card-note"><strong>Nota do Matheus:</strong> ${p.nota}</p>
+              <div class="card-footer">
+                <div class="price">${p.preco}<span>Preço estimado (varia na loja)</span></div>
+                <a class="btn-buy" href="${p.link}" target="_blank" rel="noopener noreferrer">Ver na Loja ↗</a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaAtiva = btn.dataset.category;
+        renderProdutos();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProdutos);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProdutos();
+  </script>
+</body>
+</html>
